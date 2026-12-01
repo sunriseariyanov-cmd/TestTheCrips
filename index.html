@@ -1,860 +1,832 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Тест для повышения на Форварда</title>
+<title>RPM West — The Crips</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at top, #102d52 0%, #06111f 45%, #030811 100%);
+    color: #eaf3ff;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-bar {
+    width: 100%;
+    padding: 22px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #8fc7ff;
+}
+
+.brand {
+    font-size: 19px;
+}
+
+.brand-right {
+    font-size: 17px;
+    color: #d7e9ff;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 720px;
+    text-align: center;
+}
+
+.screen.active {
+    display: block;
+}
+
+h1 {
+    margin: 0 0 20px;
+    font-size: 38px;
+    color: #ffffff;
+}
+
+.description {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    color: #91a8c4;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.primary {
+    border: 0;
+    border-radius: 12px;
+    padding: 14px 30px;
+    min-width: 220px;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #1767b1, #0d4278);
+    cursor: pointer;
+    transition: 0.2s ease;
+    box-shadow: 0 0 25px rgba(25, 117, 200, 0.18);
+}
+
+.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 35px rgba(25, 117, 200, 0.35);
+}
+
+.primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.input {
+    width: min(100%, 420px);
+    padding: 15px 17px;
+    border-radius: 10px;
+    border: 1px solid #244c73;
+    outline: none;
+    background: #071727;
+    color: white;
+    font-size: 16px;
+    margin: 20px auto;
+}
+
+.input:focus {
+    border-color: #3b91dc;
+    box-shadow: 0 0 20px rgba(39, 133, 216, 0.15);
+}
+
+.progress {
+    color: #7190b0;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.question {
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+    text-align: left;
+}
+
+.answer {
+    position: relative;
+}
+
+.answer input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.answer label {
+    display: block;
+    padding: 15px 18px;
+    border: 1px solid #1c3e60;
+    border-radius: 10px;
+    background: rgba(6, 22, 38, 0.9);
+    cursor: pointer;
+    color: #dcecff;
+    transition: 0.15s ease;
+}
+
+.answer label:hover {
+    border-color: #357bb6;
+    background: rgba(12, 39, 66, 0.95);
+}
+
+.answer input:checked + label {
+    border-color: #4b9ce2;
+    background: rgba(17, 61, 99, 0.95);
+}
+
+.answer.correct label {
+    border-color: #28c77b;
+    background: rgba(20, 91, 61, 0.45);
+}
+
+.answer.wrong label {
+    border-color: #e05252;
+    background: rgba(108, 25, 25, 0.45);
+}
+
+.feedback {
+    min-height: 28px;
+    margin: 18px 0;
+    font-weight: 700;
+}
+
+.feedback.correct {
+    color: #48dc91;
+}
+
+.feedback.wrong {
+    color: #ff7777;
+}
+
+.next-wrap {
+    margin-top: 15px;
+}
+
+.result-title {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.result-text {
+    color: #9fb3ca;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.score {
+    font-size: 24px;
+    font-weight: 800;
+    color: #8fc7ff;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #526a84;
+    font-size: 12px;
+}
+
+@keyframes redFlash {
+    0% {
+        box-shadow: inset 0 0 0 rgba(255, 0, 0, 0);
     }
-
-    body {
-      min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f5f7f6;
-      color: #202522;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 25px 15px;
+    30% {
+        box-shadow: inset 0 0 70px rgba(255, 40, 40, 0.25);
     }
-
-    button,
-    input {
-      font-family: inherit;
+    100% {
+        box-shadow: inset 0 0 0 rgba(255, 0, 0, 0);
     }
+}
 
-    .container {
-      width: 100%;
-      max-width: 720px;
+.red-flash {
+    animation: redFlash 0.45s ease;
+}
+
+.confetti {
+    position: fixed;
+    width: 7px;
+    height: 7px;
+    top: -10px;
+    pointer-events: none;
+    animation: fall 1.4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
     }
+}
 
-    .card {
-      background: white;
-      border-radius: 18px;
-      padding: 40px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .logo {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: #21a366;
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: bold;
-      margin-bottom: 25px;
+@media (max-width: 600px) {
+    .top-bar {
+        padding: 18px 20px;
     }
 
     h1 {
-      font-size: 30px;
-      line-height: 1.2;
-      margin-bottom: 14px;
-    }
-
-    h2 {
-      font-size: 22px;
-      line-height: 1.35;
-      margin-bottom: 24px;
-    }
-
-    .description {
-      color: #68716c;
-      font-size: 14px;
-      line-height: 1.6;
-      margin-bottom: 30px;
-    }
-
-    .green {
-      color: #16854f;
-    }
-
-    .btn {
-      width: 100%;
-      border: none;
-      border-radius: 11px;
-      padding: 14px 20px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn-primary {
-      background: #21a366;
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: #188a55;
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: #edf1ef;
-      color: #303733;
-      margin-top: 10px;
-    }
-
-    .btn-secondary:hover {
-      background: #e2e7e4;
-    }
-
-    .input-label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    input {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #dfe4e1;
-      border-radius: 10px;
-      outline: none;
-      font-size: 15px;
-      margin-bottom: 18px;
-    }
-
-    input:focus {
-      border-color: #21a366;
-      box-shadow: 0 0 0 3px rgba(33, 163, 102, 0.1);
-    }
-
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      color: #707873;
-      font-size: 13px;
-    }
-
-    .progress {
-      height: 7px;
-      background: #e9eeeb;
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 30px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      background: #21a366;
-      transition: width 0.3s;
+        font-size: 29px;
     }
 
     .question {
-      font-size: 21px;
-      font-weight: 700;
-      line-height: 1.45;
-      margin-bottom: 22px;
-    }
-
-    .answers {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 25px;
-    }
-
-    .answer {
-      position: relative;
-    }
-
-    .answer input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .answer label {
-      display: block;
-      border: 1px solid #dfe4e1;
-      border-radius: 11px;
-      padding: 15px 16px;
-      cursor: pointer;
-      line-height: 1.45;
-      transition: 0.15s;
-      background: #fff;
-    }
-
-    .answer label:hover {
-      border-color: #21a366;
-      background: #f8fcfa;
-    }
-
-    .answer input:checked + label {
-      border-color: #21a366;
-      background: #eef9f3;
-    }
-
-    .answer-letter {
-      display: inline-flex;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: #edf1ef;
-      align-items: center;
-      justify-content: center;
-      margin-right: 9px;
-      font-weight: 700;
-      font-size: 13px;
-    }
-
-    .answer input:checked + label .answer-letter {
-      background: #21a366;
-      color: white;
-    }
-
-    .result-icon {
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
-      margin: 0 auto 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 32px;
-      font-weight: bold;
-    }
-
-    .passed {
-      background: #e5f7ed;
-      color: #16854f;
-    }
-
-    .failed {
-      background: #fdeaea;
-      color: #d33f3f;
-    }
-
-    .result-title {
-      text-align: center;
-      font-size: 28px;
-      margin-bottom: 10px;
-    }
-
-    .result-text {
-      text-align: center;
-      color: #68716c;
-      line-height: 1.6;
-      margin-bottom: 25px;
-    }
-
-    .score {
-      text-align: center;
-      font-size: 46px;
-      font-weight: 800;
-      color: #21a366;
-      margin: 15px 0 25px;
-    }
-
-    .review {
-      margin-top: 30px;
-    }
-
-    .review-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 15px;
-    }
-
-    .review-item {
-      border: 1px solid #e3e7e5;
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 10px;
-    }
-
-    .review-question {
-      font-weight: 600;
-      line-height: 1.45;
-      margin-bottom: 8px;
-    }
-
-    .correct {
-      color: #16854f;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .wrong {
-      color: #d33f3f;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .unanswered {
-      color: #777f7a;
-      font-size: 14px;
-    }
-
-    .footer-note {
-      text-align: center;
-      margin-top: 18px;
-      font-size: 12px;
-      color: #89918c;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 12px;
-        align-items: flex-start;
-      }
-
-      .card {
-        padding: 25px 20px;
-        border-radius: 15px;
-      }
-
-      h1 {
-        font-size: 25px;
-      }
-
-      .question {
         font-size: 19px;
-      }
     }
-  </style>
+
+    main {
+        padding: 20px 15px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="top-bar">
+    <div class="brand">RPM West</div>
+    <div class="brand-right">The Crips</div>
+</div>
 
-  <!-- ГЛАВНЫЙ ЭКРАН -->
-  <section id="startScreen" class="card">
-    <div class="logo">F</div>
+<main>
 
-    <h1>Тест для повышения на Форварда</h1>
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section id="startScreen" class="screen active">
 
-    <p class="description">
-      Советую перед прохождением прочитать информацию
-      на ДСЕ банды и ДСЕ штата.
-    </p>
+        <h1>Тест для повышения на Форварда</h1>
 
-    <button class="btn btn-primary" onclick="showNickname()">
-      Начать тест
-    </button>
+        <div class="description">
+            Советую перед прохождением прочитать информацию на ДСЕ банды и ДСЕ штата
+        </div>
 
-    <div class="footer-note">
-      8 вопросов · 1 попытка
-    </div>
-  </section>
+        <button
+            id="startButton"
+            class="primary"
+            type="button"
+            onclick="openNicknameScreen()">
+            Начать тест
+        </button>
 
-
-  <!-- ВВОД НИКА -->
-  <section id="nicknameScreen" class="card hidden">
-
-    <div class="logo">F</div>
-
-    <h2>Введите ваш игровой ник</h2>
-
-    <label class="input-label" for="nickname">
-      Игровой ник
-    </label>
-
-    <input
-      id="nickname"
-      type="text"
-      maxlength="40"
-      placeholder="Например: Nick_Name"
-      autocomplete="off"
-    >
-
-    <button class="btn btn-primary" onclick="startTest()">
-      Продолжить
-    </button>
-
-    <button class="btn btn-secondary" onclick="showStart()">
-      Назад
-    </button>
-
-  </section>
+    </section>
 
 
-  <!-- ТЕСТ -->
-  <section id="testScreen" class="card hidden">
+    <!-- НИК -->
+    <section id="nicknameScreen" class="screen">
 
-    <div class="top">
-      <span id="questionNumber">Вопрос 1 из 8</span>
-      <span id="answeredCount">Отвечено: 0</span>
-    </div>
+        <h1>Введите игровой ник</h1>
 
-    <div class="progress">
-      <div id="progressBar" class="progress-bar" style="width: 12.5%;"></div>
-    </div>
+        <input
+            id="nicknameInput"
+            class="input"
+            type="text"
+            maxlength="40"
+            placeholder="Напишите игровой ник"
+            autocomplete="off">
 
-    <div id="questionText" class="question"></div>
+        <br>
 
-    <div id="answers" class="answers"></div>
+        <button
+            id="nicknameButton"
+            class="primary"
+            type="button"
+            onclick="startTest()">
+            Продолжить
+        </button>
 
-    <button id="nextButton" class="btn btn-primary" onclick="nextQuestion()">
-      Следующий вопрос
-    </button>
-
-  </section>
+    </section>
 
 
-  <!-- РЕЗУЛЬТАТ -->
-  <section id="resultScreen" class="card hidden">
+    <!-- ТЕСТ -->
+    <section id="testScreen" class="screen">
 
-    <div id="resultIcon" class="result-icon"></div>
+        <div id="progress" class="progress"></div>
 
-    <h2 id="resultTitle" class="result-title"></h2>
+        <div id="questionText" class="question"></div>
 
-    <p id="resultText" class="result-text"></p>
+        <div id="answers" class="answers"></div>
 
-    <div id="score" class="score"></div>
+        <div id="feedback" class="feedback"></div>
 
-    <div id="review" class="review"></div>
+        <div class="next-wrap">
+            <button
+                id="nextButton"
+                class="primary"
+                type="button"
+                onclick="nextQuestion()"
+                disabled>
+                Следующий вопрос
+            </button>
+        </div>
 
-    <div class="footer-note">
-      Результат сохранён. Повторное прохождение недоступно.
-    </div>
+    </section>
 
-  </section>
 
+    <!-- РЕЗУЛЬТАТ -->
+    <section id="resultScreen" class="screen">
+
+        <div id="resultTitle" class="result-title"></div>
+
+        <div id="resultText" class="result-text"></div>
+
+        <div id="score" class="score"></div>
+
+    </section>
+
+</main>
+
+<div class="footer">
+    Тест можно пройти только один раз.
 </div>
 
 
 <script>
-  /*
-   * ==========================================
-   * ВОПРОСЫ
-   * ==========================================
-   *
-   * correct — правильный ответ:
-   * 0 = А
-   * 1 = Б
-   * 2 = В
-   * 3 = Г
-   */
+"use strict";
 
-  const questions = [
 
+/* =========================
+   ВОПРОСЫ
+========================= */
+
+const questions = [
     {
-      question: "Какие оружия можно использовать на 1-3 рангах?",
-      answers: [
-        "Только холодное (биты, ножи, кувы)",
-        "Только огнестрельное",
-        "Никакое",
-        "И те и те"
-      ],
-      correct: 0
+        question: "Какие оружия можно использовать на 1-3 рангах?",
+        answers: [
+            "Только холодное (биты, ножи, кувы)",
+            "Только Огнестрельное",
+            "Никакое",
+            "И те и те"
+        ],
+        correct: 0
     },
 
     {
-      question: "Ты на ранге Форвард увидел, что происходит рейд. Что тебе нужно сделать?",
-      answers: [
-        "Сидеть и ждать окончания рейда",
-        "Залечу с битой/огнестрелом, дабы помочь своей банде",
-        "Буду кидаться снежками в них",
-        "Пойду выращивать наркотики"
-      ],
-      correct: 0
+        question: "Ты на ранге форвард увидел происходит рейд, что тебе нужно сделать",
+        answers: [
+            "Сидеть и ждать окончания рейда",
+            "Залечу с битой/огнестрелом дабы помочь своей банде",
+            "Буду кидаться снежками в них",
+            "Пойду выращивать наркотики"
+        ],
+        correct: 0
     },
 
     {
-      question: "Можешь ты как младший состав быть участником похищения?",
-      answers: [
-        "Да, я могу играть ключевую роль",
-        "Нет, не могу, я не основа",
-        "Нет, только РМ может похищать",
-        "Да, но только как подручный"
-      ],
-      correct: 3
+        question: "Можешь ты как младший состав быть участником похищения",
+        answers: [
+            "Да, я могу играть ключевую роль",
+            "Нет, не могу, я не основа",
+            "Нет, только РМ может похищать",
+            "Да, но только как подручный"
+        ],
+        correct: 3
     },
 
     {
-      question: "При каких случаях я могу заходить на чужое гетто?",
-      answers: [
-        "Когда захочу",
-        "Пока админов в сети нету",
-        "При мероприятиях/ГЛРП",
-        "При любых замесах"
-      ],
-      correct: 2
+        question: "При каких случаях я могу заходить на чужое гетто",
+        answers: [
+            "Когда захочу",
+            "Пока админов в сети нету",
+            "При мероприятиях/ГЛРП",
+            "При любых замесах"
+        ],
+        correct: 2
     },
 
     {
-      question: "Какие аксессуары разрешены?",
-      answers: [
-        "Любые",
-        "Аниме катаны, любые куртки, если мне нравятся",
-        "Можно носить любого цвета, даже красного, и аксессуары, которые в теории могли носить представители банды",
-        "Старого синяя одежда, а также аксессуары, которые могли бы носить участники банды"
-      ],
-      correct: 3
+        question: "Какие аксессуары разрешены?",
+        answers: [
+            "Любые.",
+            "Аниме катаны, любые куртки если мне нравятся",
+            "Можно носить любого цвета даже красного и аксессуары которые в теории могли носить представители банды",
+            "Старого синяя одежда, а так же аксессуары которые могли бы носить участники банды"
+        ],
+        correct: 3
     },
 
     {
-      question: "Во время МП тебя схватили менты и дали уговор, что отпустят, если ты сдашь всех участников. Что ты будешь делать?",
-      answers: [
-        "Сдам своих, дабы прикрыть свою жопу",
-        "Ни при каком условии не сдам своих",
-        "Солью информацию о задачах банды и кто организовал, а после попытаюсь стать двойным агентом, дабы завести банду в ловушку",
-        "Начну нарушать правила, дабы у ментов не было докв, но придётся побыть в бане чуть-чуть"
-      ],
-      correct: 1
+        question: "Во время МП, тебя схватили менты и дали уговор что отпустят если ты сдашь всех участников, что ты будешь делать?",
+        answers: [
+            "Сдам своих, дабы прикрыть свою жопу",
+            "Ни при каком условии не сдам своих",
+            "Солью информацию о задачах банды и кто организовал, а после попытаюсь стать двойным агентом, дабы завести банду в ловушку",
+            "Начну нарушать правила дабы у ментов не было докв, но придётся побыть в бане чуть-чуть"
+        ],
+        correct: 1
     },
 
     {
-      question: "Ты разговариваешь с сотрудниками Похоронного Бюро (РМ) у Гетто. Как ты будешь говорить?",
-      answers: [
-        "Буду разговаривать через прикрытие",
-        "Буду говорить на похер, мы же друзья",
-        "Прикрытия зачем использовать, ведь их раскроют",
-        "Увидя ФИБов в штабе, я буду кричать, что тут Русская мафия"
-      ],
-      correct: 0
+        question: "Ты разговариваешь с сотрудниками Похоронного Бюро(РМ) у Гетто, как ты будешь говорить?",
+        answers: [
+            "Буду разговаривать через прикрытие",
+            "Буду говорит на похер, мы же друзья",
+            "Прикрытия зачем использовать ведь их раскроют",
+            "Увидя фибов в штабе я буду кричать что тут Русская мафия"
+        ],
+        correct: 0
     },
 
     {
-      question: "На гетто Крипсов ты увидел студента. Что как Центровой ты сделаешь?",
-      answers: [
-        "Пусть гуляет, мне похуй",
-        "Сразу достану ган и сразу вытулю",
-        "Прогоню его и после объясню, что гетто — опасный район и тут не стоит находиться",
-        "Сразу начну крыть всеми матами, ведь он такое чмо решил на мое гетто посягнуть"
-      ],
-      correct: 2
+        question: "На гетто Крипсов ты увидел студента, что как Центровой ты сделаешь",
+        answers: [
+            "Пусть гуляет мне похуй",
+            "Сразу достану Ган и сразу вытулю",
+            "Прогоню его и после обьясню что гетто опасный район и тут не стоит находится",
+            "Сразу начну крыть всеми матами, ведь он такое чмо решил на мое гетто посягнуть"
+        ],
+        correct: 2
+    }
+];
+
+
+/* =========================
+   СОСТОЯНИЕ
+========================= */
+
+let currentQuestion = 0;
+let score = 0;
+let questionChecked = false;
+
+
+/* =========================
+   ПОЛУЧЕНИЕ ЭЛЕМЕНТОВ
+========================= */
+
+function getElement(id) {
+    const element = document.getElementById(id);
+
+    if (!element) {
+        throw new Error("Элемент #" + id + " не найден.");
     }
 
-  ];
+    return element;
+}
 
 
-  let nickname = "";
-  let currentQuestion = 0;
-  let userAnswers = new Array(questions.length).fill(null);
+/* =========================
+   ЭКРАНЫ
+========================= */
+
+function showScreen(screenId) {
+    const screens = document.querySelectorAll(".screen");
+
+    screens.forEach(function(screen) {
+        screen.classList.remove("active");
+    });
+
+    getElement(screenId).classList.add("active");
+}
 
 
-  /*
-   * Проверка: проходил ли пользователь тест ранее.
-   */
-  function hasAlreadyTakenTest() {
-    return localStorage.getItem("forwardTestCompleted") === "true";
-  }
+/* =========================
+   ПРОВЕРКА ОДНОЙ ПОПЫТКИ
+========================= */
+
+function hasAlreadyTakenTest() {
+    try {
+        return localStorage.getItem("rpmWestForwardTestCompleted") === "true";
+    } catch (error) {
+        return false;
+    }
+}
 
 
-  /*
-   * Главный экран
-   */
-  function showStart() {
-    hideAll();
-    document.getElementById("startScreen").classList.remove("hidden");
-  }
+/* =========================
+   ОТКРЫТЬ ВВОД НИКА
+========================= */
 
-
-  /*
-   * Экран ввода ника
-   */
-  function showNickname() {
+function openNicknameScreen() {
 
     if (hasAlreadyTakenTest()) {
-      alert("Вы уже проходили этот тест. Повторное прохождение недоступно.");
-      return;
+        alert("Вы уже проходили этот тест.");
+        return;
     }
 
-    hideAll();
-    document.getElementById("nicknameScreen").classList.remove("hidden");
+    showScreen("nicknameScreen");
 
-    setTimeout(() => {
-      document.getElementById("nickname").focus();
-    }, 100);
-  }
+    setTimeout(function() {
+        const input = document.getElementById("nicknameInput");
+
+        if (input) {
+            input.focus();
+        }
+    }, 50);
+}
 
 
-  /*
-   * Начало теста
-   */
-  function startTest() {
+/* =========================
+   ПЕРЕМЕШИВАНИЕ
+========================= */
 
-    const input = document.getElementById("nickname");
-    const value = input.value.trim();
+function shuffleArray(array) {
 
-    if (value.length < 2) {
-      alert("Введите ваш игровой ник.");
-      input.focus();
-      return;
+    for (let i = array.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        const temp = array[i];
+        array[i] = array[j];
+        array[j] = temp;
+    }
+}
+
+
+/* =========================
+   НАЧАЛО ТЕСТА
+========================= */
+
+function startTest() {
+
+    const nicknameInput = getElement("nicknameInput");
+
+    const nickname = nicknameInput.value.trim();
+
+    if (nickname === "") {
+        alert("Введите игровой ник.");
+        nicknameInput.focus();
+        return;
     }
 
     if (hasAlreadyTakenTest()) {
-      alert("Вы уже проходили этот тест.");
-      return;
+        alert("Вы уже проходили этот тест.");
+        return;
     }
 
-    nickname = value;
+    shuffleArray(questions);
+
     currentQuestion = 0;
-    userAnswers = new Array(questions.length).fill(null);
+    score = 0;
+    questionChecked = false;
 
-    hideAll();
-    document.getElementById("testScreen").classList.remove("hidden");
+    showScreen("testScreen");
 
     renderQuestion();
-  }
+}
 
 
-  /*
-   * Показываем текущий вопрос
-   */
-  function renderQuestion() {
+/* =========================
+   ОТРИСОВКА ВОПРОСА
+========================= */
 
-    const question = questions[currentQuestion];
+function renderQuestion() {
 
-    document.getElementById("questionNumber").textContent =
-      `Вопрос ${currentQuestion + 1} из ${questions.length}`;
+    questionChecked = false;
 
-    document.getElementById("progressBar").style.width =
-      `${((currentQuestion + 1) / questions.length) * 100}%`;
+    const q = questions[currentQuestion];
 
-    document.getElementById("questionText").textContent =
-      question.question;
+    getElement("progress").textContent =
+        "Вопрос " + (currentQuestion + 1) + " из " + questions.length;
 
-    const answersContainer = document.getElementById("answers");
+    getElement("questionText").textContent = q.question;
+
+    const answersContainer = getElement("answers");
+
     answersContainer.innerHTML = "";
 
+    getElement("feedback").textContent = "";
+    getElement("feedback").className = "feedback";
+
+    const nextButton = getElement("nextButton");
+    nextButton.disabled = true;
+
     const letters = ["А", "Б", "В", "Г"];
 
-    question.answers.forEach((answer, index) => {
+    q.answers.forEach(function(answer, index) {
 
-      const wrapper = document.createElement("div");
-      wrapper.className = "answer";
+        const wrapper = document.createElement("div");
+        wrapper.className = "answer";
 
-      const input = document.createElement("input");
+        const input = document.createElement("input");
 
-      input.type = "radio";
-      input.name = "question";
-      input.id = `answer-${index}`;
-      input.value = index;
+        input.type = "radio";
+        input.name = "answer";
+        input.id = "answer_" + index;
+        input.value = index;
 
-      if (userAnswers[currentQuestion] === index) {
-        input.checked = true;
-      }
+        input.addEventListener("change", function() {
+            checkAnswer(index);
+        });
 
-      input.addEventListener("change", function () {
-        userAnswers[currentQuestion] = index;
-        updateAnsweredCount();
-      });
+        const label = document.createElement("label");
 
-      const label = document.createElement("label");
-      label.htmlFor = `answer-${index}`;
+        label.setAttribute("for", input.id);
 
-      label.innerHTML = `
-        <span class="answer-letter">${letters[index]}</span>
-        ${escapeHTML(answer)}
-      `;
+        label.textContent =
+            letters[index] + ") " + answer;
 
-      wrapper.appendChild(input);
-      wrapper.appendChild(label);
+        wrapper.appendChild(input);
+        wrapper.appendChild(label);
 
-      answersContainer.appendChild(wrapper);
+        answersContainer.appendChild(wrapper);
     });
+}
 
-    const nextButton = document.getElementById("nextButton");
 
-    if (currentQuestion === questions.length - 1) {
-      nextButton.textContent = "Завершить тест";
-    } else {
-      nextButton.textContent = "Следующий вопрос";
+/* =========================
+   ПРОВЕРКА ОТВЕТА
+========================= */
+
+function checkAnswer(selectedIndex) {
+
+    if (questionChecked) {
+        return;
     }
 
-    updateAnsweredCount();
-  }
+    questionChecked = true;
 
+    const q = questions[currentQuestion];
 
-  /*
-   * Переход к следующему вопросу
-   */
-  function nextQuestion() {
+    const answerElements =
+        document.querySelectorAll(".answer");
 
-    if (currentQuestion < questions.length - 1) {
-      currentQuestion++;
-      renderQuestion();
-    } else {
-      finishTest();
-    }
-  }
+    const correctElement =
+        answerElements[q.correct];
 
+    correctElement.classList.add("correct");
 
-  /*
-   * Количество отвеченных вопросов
-   */
-  function updateAnsweredCount() {
+    const correctLetter =
+        ["А", "Б", "В", "Г"][q.correct];
 
-    const count = userAnswers.filter(answer => answer !== null).length;
+    if (selectedIndex === q.correct) {
 
-    document.getElementById("answeredCount").textContent =
-      `Отвечено: ${count}`;
-  }
-
-
-  /*
-   * Завершение теста
-   */
-  function finishTest() {
-
-    let score = 0;
-
-    questions.forEach((question, index) => {
-
-      if (userAnswers[index] === question.correct) {
         score++;
-      }
 
-    });
+        getElement("feedback").textContent =
+            "Правильно!";
 
-    /*
-     * Помечаем тест как пройденный.
-     * Это предотвращает повторную сдачу на этом устройстве.
-     */
-    localStorage.setItem("forwardTestCompleted", "true");
+        getElement("feedback").classList.add("correct");
 
-    hideAll();
-    document.getElementById("resultScreen").classList.remove("hidden");
-
-    const passed = score >= 6;
-
-    const resultIcon = document.getElementById("resultIcon");
-    const resultTitle = document.getElementById("resultTitle");
-    const resultText = document.getElementById("resultText");
-
-    if (passed) {
-
-      resultIcon.textContent = "✓";
-      resultIcon.className = "result-icon passed";
-
-      resultTitle.textContent = "Вы сдали тест";
-
-      resultText.textContent =
-        `Поздравляем, ${nickname}! Вы набрали необходимое количество баллов.`;
+        createConfetti();
 
     } else {
 
-      resultIcon.textContent = "✕";
-      resultIcon.className = "result-icon failed";
+        answerElements[selectedIndex].classList.add("wrong");
 
-      resultTitle.textContent = "Вы не сдали тест";
+        getElement("feedback").textContent =
+            "Неправильно. Правильный ответ: " +
+            correctLetter + ") " +
+            q.answers[q.correct];
 
-      resultText.textContent =
-        `${nickname}, вам необходимо подойти к лидеру.`;
+        getElement("feedback").classList.add("wrong");
 
+        document.body.classList.remove("red-flash");
+
+        void document.body.offsetWidth;
+
+        document.body.classList.add("red-flash");
     }
 
-    document.getElementById("score").textContent =
-      `${score} / ${questions.length}`;
+    document.querySelectorAll('input[name="answer"]')
+        .forEach(function(input) {
+            input.disabled = true;
+        });
 
-    renderReview();
-  }
-
-
-  /*
-   * Разбор ответов после завершения
-   */
-  function renderReview() {
-
-    const review = document.getElementById("review");
-
-    review.innerHTML = `
-      <div class="review-title">
-        Результаты по вопросам
-      </div>
-    `;
-
-    const letters = ["А", "Б", "В", "Г"];
-
-    questions.forEach((question, index) => {
-
-      const item = document.createElement("div");
-      item.className = "review-item";
-
-      const questionTitle = document.createElement("div");
-      questionTitle.className = "review-question";
-
-      questionTitle.textContent =
-        `${index + 1}. ${question.question}`;
-
-      item.appendChild(questionTitle);
-
-      const userAnswer = userAnswers[index];
-
-      if (userAnswer === null) {
-
-        /*
-         * Если человек ничего не выбрал —
-         * ничего дополнительного не показываем.
-         */
-        const unanswered = document.createElement("div");
-        unanswered.className = "unanswered";
-        unanswered.textContent = "Ответ не выбран.";
-
-        item.appendChild(unanswered);
-
-      } else if (userAnswer === question.correct) {
-
-        const correct = document.createElement("div");
-        correct.className = "correct";
-
-        correct.textContent =
-          `✓ Правильно — ${letters[question.correct]}) ${question.answers[question.correct]}`;
-
-        item.appendChild(correct);
-
-      } else {
-
-        const wrong = document.createElement("div");
-        wrong.className = "wrong";
-
-        wrong.innerHTML =
-          `✕ Неправильно<br>
-           Правильный ответ: ${letters[question.correct]}) ${escapeHTML(question.answers[question.correct])}`;
-
-        item.appendChild(wrong);
-      }
-
-      review.appendChild(item);
-    });
-  }
+    getElement("nextButton").disabled = false;
+}
 
 
-  /*
-   * Скрывает все экраны
-   */
-  function hideAll() {
+/* =========================
+   СЛЕДУЮЩИЙ ВОПРОС
+========================= */
 
-    document
-      .querySelectorAll(".card")
-      .forEach(element => element.classList.add("hidden"));
-  }
+function nextQuestion() {
+
+    if (!questionChecked) {
+        return;
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion >= questions.length) {
+        finishTest();
+        return;
+    }
+
+    renderQuestion();
+}
 
 
-  /*
-   * Защита от HTML-кода внутри текста.
-   */
-  function escapeHTML(text) {
+/* =========================
+   ЗАВЕРШЕНИЕ
+========================= */
 
-    return text
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
+function finishTest() {
+
+    try {
+        localStorage.setItem(
+            "rpmWestForwardTestCompleted",
+            "true"
+        );
+    } catch (error) {
+        // Если localStorage недоступен,
+        // тест всё равно завершается.
+    }
+
+    showScreen("resultScreen");
+
+    const resultTitle = getElement("resultTitle");
+    const resultText = getElement("resultText");
+
+    getElement("score").textContent =
+        "Результат: " + score + "/" + questions.length;
+
+    if (score >= 6) {
+
+        resultTitle.textContent =
+            "Вы сдали тест";
+
+        resultTitle.style.color = "#48dc91";
+
+        resultText.textContent =
+            "Поздравляем! Вы набрали достаточно баллов для повышения на Форварда.";
+
+    } else {
+
+        resultTitle.textContent =
+            "Вы не сдали тест";
+
+        resultTitle.style.color = "#ff7777";
+
+        resultText.textContent =
+            "вам необходимо подойти к лидеру.";
+    }
+}
+
+
+/* =========================
+   КОНФЕТТИ
+========================= */
+
+function createConfetti() {
+
+    for (let i = 0; i < 45; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left =
+            Math.random() * 100 + "vw";
+
+        piece.style.animationDelay =
+            Math.random() * 0.4 + "s";
+
+        piece.style.background =
+            ["#4fa3ff", "#6edbff", "#ffffff", "#4bd18b"]
+            [Math.floor(Math.random() * 4)];
+
+        document.body.appendChild(piece);
+
+        setTimeout(function() {
+            piece.remove();
+        }, 1800);
+    }
+}
+
+
+/* =========================
+   ENTER В ПОЛЕ НИКА
+========================= */
+
+document.getElementById("nicknameInput").addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+            startTest();
+        }
+
+    }
+);
 
 </script>
 
